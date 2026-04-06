@@ -43,7 +43,7 @@ fun ThemeSelectorBottomSheet(
     ) {
         Text(
             text = "Select Theme",
-            modifier = Modifier.padding(start = 8.dp, top = 32.dp),
+            modifier = Modifier.padding(horizontal = 16.dp),
             style = MaterialTheme.typography.titleMedium
         )
         Spacer(
@@ -55,9 +55,9 @@ fun ThemeSelectorBottomSheet(
         )
 
         val paddingModifier = remember {
-            Modifier.padding(vertical = 4.dp, horizontal = 16.dp)
+            Modifier.padding(vertical = 4.dp, horizontal = 20.dp)
         }
-        AppThemeState.SupportedTheme.values().forEach {
+        AppThemeState.SupportedTheme.entries.forEach {
             ThemeOption(it.name, appThemeState.currentTheme == it, paddingModifier) {
                 coroutineScope.launch {
                     appThemeState.updateTheme(it)
@@ -75,9 +75,10 @@ private fun ThemeOption(
     onClick: () -> Unit
 ) {
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick)
+            .then(modifier),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {

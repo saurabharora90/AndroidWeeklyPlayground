@@ -33,7 +33,7 @@ fun HomeScreen(
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         items(items = destinations, key = { it.route }) { destination ->
             CardView(rowTitle = destination.route) {
