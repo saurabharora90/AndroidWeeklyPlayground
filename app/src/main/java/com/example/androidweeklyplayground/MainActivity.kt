@@ -39,6 +39,8 @@ import com.example.androidweeklyplayground.ui.theme.AndroidWeeklyPlaygroundTheme
 import com.example.androidweeklyplayground.ui.theme.AppThemeState
 import com.example.androidweeklyplayground.ui.theme.rememberAppThemeState
 import com.ramcosta.composedestinations.DestinationsNavHost
+import com.ramcosta.composedestinations.generated.NavGraphs
+import com.ramcosta.composedestinations.utils.currentDestinationAsState
 import com.ramcosta.composedestinations.utils.startDestination
 import kotlinx.coroutines.launch
 
@@ -53,7 +55,7 @@ class MainActivity : ComponentActivity() {
             val drawerState = rememberDrawerState(DrawerValue.Closed)
             val coroutineScope = rememberCoroutineScope()
             val navController = rememberNavController()
-            val currentDestination = navController.appCurrentDestinationAsState().value
+            val currentDestination = navController.currentDestinationAsState().value
                 ?: NavGraphs.root.startDestination
             val shouldShowDrawer = remember(currentDestination) {
                 currentDestination == NavGraphs.root.startDestination

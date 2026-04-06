@@ -32,9 +32,10 @@ import androidx.compose.ui.unit.dp
 import com.example.androidweeklyplayground.helpers.Content
 import com.example.androidweeklyplayground.helpers.getDefaultContent
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import kotlinx.collections.immutable.ImmutableList
 
-@Destination
+@Destination<RootGraph>
 @Composable
 fun ExpandableListScreen(
     modifier: Modifier = Modifier,

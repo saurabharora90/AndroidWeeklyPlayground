@@ -38,7 +38,7 @@ class ScreenshotNotificationTest {
         composeRule = composeTestRule,
         captureRoot = composeTestRule.onRoot(),
         options = RoborazziRule.Options(
-            RoborazziRule.CaptureType.AllImage
+            captureType = RoborazziRule.CaptureType.AllImage()
         )
     )
 

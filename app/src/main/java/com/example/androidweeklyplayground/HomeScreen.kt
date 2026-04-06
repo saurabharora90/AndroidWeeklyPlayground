@@ -14,13 +14,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootNavGraph
+import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import com.ramcosta.composedestinations.spec.Direction
+import com.ramcosta.composedestinations.generated.NavGraphs
 import com.ramcosta.composedestinations.utils.startDestination
+import com.ramcosta.composedestinations.spec.Direction
 
-@RootNavGraph(start = true)
-@Destination
+@Destination<RootGraph>(start = true)
 @Composable
 fun HomeScreen(
     navigator: DestinationsNavigator,
@@ -36,7 +36,7 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         items(items = destinations, key = { it.route }) { destination ->
-            CardView(rowTitle = destination.baseRoute) {
+            CardView(rowTitle = destination.route) {
                 navigator.navigate(direction = destination as Direction)
             }
         }

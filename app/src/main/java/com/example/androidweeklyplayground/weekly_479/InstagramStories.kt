@@ -35,6 +35,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.androidweeklyplayground.ui.theme.AndroidWeeklyPlaygroundTheme
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlin.time.Duration.Companion.seconds
@@ -42,7 +43,7 @@ import kotlin.time.Duration.Companion.seconds
 private const val STORY_VISIBLE_DURATION_SECOND = 4.0
 
 @Composable
-@Destination
+@Destination<RootGraph>
 fun InstagramStories(
     storiesList: ImmutableList<Story> = stories
 ) {

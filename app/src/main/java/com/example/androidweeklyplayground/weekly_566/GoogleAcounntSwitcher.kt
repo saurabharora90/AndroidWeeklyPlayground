@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.example.androidweeklyplayground.R
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -56,7 +57,7 @@ private val accountInfo = listOf(
     AccountInfo(R.drawable.cat),
 )
 
-@Destination
+@Destination<RootGraph>
 @Composable
 fun GoogleAccountSwitcherScreen(accountInfos: List<AccountInfo> = accountInfo) {
     // A surface container using the 'background' color from the theme
@@ -159,7 +160,7 @@ private fun GoogleAccountSwitcherWithSwipeable(
             )
         },
         singleLine = true,
-        colors = TextFieldDefaults.textFieldColors(
+        colors = TextFieldDefaults.colors(
             focusedIndicatorColor = Color.Transparent,
             unfocusedIndicatorColor = Color.Transparent,
         ),
@@ -274,7 +275,7 @@ private fun GoogleAccountSwitcherWithPointerInput(
             )
         },
         singleLine = true,
-        colors = TextFieldDefaults.textFieldColors(
+        colors = TextFieldDefaults.colors(
             focusedIndicatorColor = Color.Transparent,
             unfocusedIndicatorColor = Color.Transparent,
         ),

@@ -35,10 +35,11 @@ import androidx.compose.ui.unit.dp
 import androidx.core.text.isDigitsOnly
 import com.example.androidweeklyplayground.ui.theme.AndroidWeeklyPlaygroundTheme
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 
 private const val OTP_LENGTH = 6
 
-@Destination
+@Destination<RootGraph>
 @Composable
 fun OTPInputField() {
     val focusManager: FocusManager = LocalFocusManager.current

@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.math.cos
@@ -39,7 +40,7 @@ private val INDICATOR_LENGTH = 14.dp
 private val MAJOR_INDICATOR_LENGTH = 18.dp
 private val INDICATOR_INITIAL_OFFSET = 5.dp
 
-@Destination
+@Destination<RootGraph>
 @Composable
 fun SpeedometerScreen(
     modifier: Modifier = Modifier,

@@ -40,9 +40,10 @@ import androidx.compose.ui.unit.dp
 import com.example.androidweeklyplayground.R
 import com.example.androidweeklyplayground.helpers.ReusableVerticalLazyList
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 
-@Destination
+@Destination<RootGraph>
 @Composable
 fun DribbleScreen(modifier: Modifier = Modifier, navigator: DestinationsNavigator) {
     val headerState = rememberHeaderState()

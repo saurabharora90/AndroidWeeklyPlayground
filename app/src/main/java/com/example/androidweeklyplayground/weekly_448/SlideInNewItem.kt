@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.example.androidweeklyplayground.helpers.Content
 import com.example.androidweeklyplayground.helpers.getDefaultContent
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable
@@ -52,7 +53,7 @@ private fun NewsItem(content: Content, index: Int, modifier: Modifier = Modifier
     })
 }
 
-@Destination
+@Destination<RootGraph>
 @Composable
 fun ItemAnimatedList(
     content: ImmutableList<Content> = getDefaultContent(LocalContext.current),

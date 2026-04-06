@@ -29,10 +29,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.seconds
 
-@Destination
+@Destination<RootGraph>
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AnimatedPlaceHolderScreen(modifier: Modifier = Modifier
@@ -59,7 +60,7 @@ fun AnimatedPlaceHolderScreen(modifier: Modifier = Modifier
         supportingText = {},
         singleLine = true,
         shape = RoundedCornerShape(25.dp),
-        colors = TextFieldDefaults.textFieldColors(
+        colors = TextFieldDefaults.colors(
             unfocusedIndicatorColor = Color.Transparent,
             focusedIndicatorColor = Color.Transparent
         )

@@ -24,12 +24,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.androidweeklyplayground.ui.theme.AndroidWeeklyPlaygroundTheme
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.seconds
 
 private const val MIN_DIGITS = 8
 
-@Destination
+@Destination<RootGraph>
 @Composable
 fun OdometerCounter() {
     var count by remember { mutableIntStateOf(1243) }
