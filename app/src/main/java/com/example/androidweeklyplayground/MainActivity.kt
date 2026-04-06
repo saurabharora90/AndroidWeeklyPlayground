@@ -4,8 +4,10 @@ import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,7 +20,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -50,14 +51,14 @@ class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        enableEdgeToEdge()
         setContent {
             val drawerState = rememberDrawerState(DrawerValue.Closed)
             val coroutineScope = rememberCoroutineScope()
             val navController = rememberNavController()
             val currentDestination = navController.currentDestinationAsState().value
                 ?: NavGraphs.root.startDestination
-            val shouldShowDrawer = remember(currentDestination) {
+            val isRoot = remember(currentDestination) {
                 currentDestination == NavGraphs.root.startDestination
             }
             val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -69,39 +70,34 @@ class MainActivity : ComponentActivity() {
                 ModalNavigationDrawer(
                     drawerContent = { Drawer { showBottomSheet = true } },
                     drawerState = drawerState,
-                    gesturesEnabled = shouldShowDrawer,
+                    gesturesEnabled = true,
                 ) {
-                    Scaffold(
-                        topBar = {
-                            if (shouldShowDrawer) {
-                                TopAppBar(
-                                    title = { Text(text = "Android Weekly Playground") },
-                                    navigationIcon = {
-                                        IconButton(onClick = {
-                                            coroutineScope.launch {
-                                                if (drawerState.isClosed)
-                                                    drawerState.open()
-                                                else
-                                                    drawerState.close()
-                                            }
-                                        }) {
-                                            Icon(
-                                                imageVector = Icons.Default.Menu,
-                                                contentDescription = "Menu"
-                                            )
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (isRoot) {
+                            TopAppBar(
+                                title = { Text(text = "Android Weekly Playground") },
+                                navigationIcon = {
+                                    IconButton(onClick = {
+                                        coroutineScope.launch {
+                                            if (drawerState.isClosed)
+                                                drawerState.open()
+                                            else
+                                                drawerState.close()
                                         }
-                                    },
-                                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
-                                )
-                            }
-                        },
-                    ) { paddingValues ->
+                                    }) {
+                                        Icon(
+                                            imageVector = Icons.Default.Menu,
+                                            contentDescription = "Menu"
+                                        )
+                                    }
+                                },
+                                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                            )
+                        }
                         DestinationsNavHost(
                             navGraph = NavGraphs.root,
-                            modifier = Modifier.padding(paddingValues),
                             navController = navController
                         )
-
                     }
                 }
 

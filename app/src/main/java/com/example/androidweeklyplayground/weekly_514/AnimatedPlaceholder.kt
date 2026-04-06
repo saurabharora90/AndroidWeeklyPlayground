@@ -11,6 +11,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -43,7 +44,7 @@ fun AnimatedPlaceHolderScreen(modifier: Modifier = Modifier
     TextField(
         value = entry,
         onValueChange = { entry = it },
-        modifier = modifier,
+        modifier = modifier.statusBarsPadding(),
         placeholder = {
             AnimatedPlaceholder(
                 listOf(
